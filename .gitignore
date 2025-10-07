@@ -1,0 +1,5 @@
+.vscode/
+iso/
+build/
+*.iso
+*.o
