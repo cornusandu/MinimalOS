@@ -35,6 +35,18 @@ namespace kstd {
         libio::internal::index += kstd::strlen(text);
     }
 
+    void print(const char* const text, uint64_t size) {
+        libio::_unsec_print(text, size, libio::internal::index);
+        libio::internal::index += size;
+    }
+
+    void printchar(const char text) {
+        print(&text, 1);
+    }
+    void printchar(const char* const text) {
+        print(text, 1);
+    }
+
     char* getch() {
         _io_ports::refresh();
 

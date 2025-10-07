@@ -20,16 +20,14 @@ extern "C" void _main() {
     volatile unsigned short* vga = (unsigned short*)0xB8000;
     const char* msg = "Hello from kernel!";
 
-    libio::_unsec_print(msg, kstd::strlen(msg));
+    kstd::print(msg, kstd::strlen(msg));
 
-    kstd::print("\nPress any key to reboot...");
-
-    char* a = kstd::getch();
-    kstd::print(a);
-    char* b = kstd::getch();
-    kstd::print(b);
-    char* c = kstd::getch();
-    kstd::print(c);
+    char *a = kstd::getch();
+    kstd::printchar(a);
+    char *b = kstd::getch();
+    kstd::printchar(b);
+    char *c = kstd::getch();
+    kstd::printchar(c);
 
     kstd::halt_forever();
 }
